@@ -1,0 +1,18 @@
+module mul_gain 
+#(
+	parameter WD_IN = 24,
+	parameter WD_OUT = 24
+)
+(
+	// Input
+	input logic clk,
+	input logic reset_n,
+	input logic [1:0] sel_in,
+	input logic signed [WD_IN-1:0] data_in,
+	// Output
+	output logic signed [WD_OUT-1:0] data_out
+);
+
+
+
+endmodule 

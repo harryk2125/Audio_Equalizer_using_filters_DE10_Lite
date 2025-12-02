@@ -1,0 +1,8 @@
+module filter (
+	// Input
+	input logic clk,
+	input logic reset_n,
+	input logic signed [23:0] data_in,
+	// Output
+	output logic signed [23:0] data_out
+);

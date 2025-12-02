@@ -1,0 +1,221 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/simulation/modelsim
+vdelay
+Z1 DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+Z2 !s110 1733147894
+!i10b 1
+!s100 D2aL@jPI;YGY]bh8CzHGC3
+Z3 !s11b Dg1SIo80bB@j0V0VzS_@n1
+ImfY3?[[5_VC9N`WF;SOEB3
+Z4 VDg1SIo80bB@j0V0VzS_@n1
+S1
+R0
+w1732027833
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv
+!i122 2
+L0 3 50
+Z5 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z6 !s108 1733147894.000000
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv|
+!i113 1
+Z7 o-sv -work work
+Z8 !s92 -sv -work work +incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src
+Z9 tCvgOpt 0
+vDFlop
+R1
+R2
+!i10b 1
+!s100 YN_0F@ClCgKeSO=[g?:M[1
+R3
+ISGfeKzNVUm63M@zMF]Ok>0
+R4
+S1
+R0
+w1732027765
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/DFlop.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/DFlop.sv
+!i122 1
+L0 1 24
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/DFlop.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/DFlop.sv|
+!i113 1
+R7
+R8
+R9
+n@d@flop
+vfilter
+R1
+R2
+!i10b 1
+!s100 5XITKb8R4<?KoZ1_LQXj?0
+R3
+I1lXZTYH:;blCF>H0e0Z^R2
+R4
+S1
+R0
+w1732086476
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv
+!i122 5
+L0 1 70
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv|
+!i113 1
+R7
+R8
+R9
+vfilter_tb
+R1
+!s110 1733147905
+!i10b 1
+!s100 :W;6ohcSU[zQmib_oceX13
+R3
+I1nC368ha`X<BdS[?8[PI20
+R4
+S1
+R0
+w1733147386
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/01_tb/filter_tb.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/01_tb/filter_tb.sv
+!i122 7
+Z10 L0 3 111
+R5
+r1
+!s85 0
+31
+!s108 1733147905.000000
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/01_tb/filter_tb.sv|
+!s90 -reportprogress|300|-work|work|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/01_tb/filter_tb.sv|
+!i113 1
+o-work work
+R9
+vfilter_treble
+R1
+R2
+!i10b 1
+!s100 5jUNN0z7VQS=D@e0nP=Fg1
+R3
+I`gRRNjdnA<LiTfYKfog;b0
+R4
+S1
+R0
+w1732032649
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv
+!i122 0
+L0 3 91
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv|
+!i113 1
+R7
+R8
+R9
+vFIR_mid
+R1
+R2
+!i10b 1
+!s100 :>NH0AQG>^fe3[6HNIB@]3
+R3
+I@;OXM[bk?S_VF1^Kc9N1T1
+R4
+S1
+R0
+w1732028061
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv
+!i122 3
+R10
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv|
+!i113 1
+R7
+R8
+R9
+n@f@i@r_mid
+vIIR_bass
+R1
+R2
+!i10b 1
+!s100 ^`B=55]fzh<33T2UbBC9K3
+R3
+IU:54mK::bk]]8f]WLdBFC2
+R4
+S1
+R0
+w1733147882
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv
+!i122 4
+L0 1 62
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv|
+!i113 1
+R7
+R8
+R9
+n@i@i@r_bass
+vmul_gain
+R1
+!s110 1733147895
+!i10b 1
+!s100 b>jWde;U?Aj^eS13kC0N41
+R3
+IWbZI?ZFlamanbb_aMXOmY1
+R4
+S1
+R0
+w1732086494
+8C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv
+FC:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv
+!i122 6
+L0 1 38
+R5
+r1
+!s85 0
+31
+!s108 1733147895.000000
+!s107 C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv|
+!s90 -reportprogress|300|-sv|-work|work|+incdir+C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src|C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv|
+!i113 1
+R7
+R8
+R9

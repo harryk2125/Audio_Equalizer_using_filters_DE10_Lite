@@ -1,0 +1,3 @@
+Warning (10268): Verilog HDL information at filter_treble.sv(72): always construct contains both blocking and non-blocking assignments File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv Line: 72
+Warning (10268): Verilog HDL information at FIR_mid.sv(92): always construct contains both blocking and non-blocking assignments File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv Line: 92
+Warning (10268): Verilog HDL information at IIR_bass.sv(35): always construct contains both blocking and non-blocking assignments File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv Line: 35

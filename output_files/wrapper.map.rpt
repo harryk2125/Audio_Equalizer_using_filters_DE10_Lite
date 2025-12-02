@@ -1,0 +1,793 @@
+Analysis & Synthesis report for wrapper
+Sat Dec 07 15:50:55 2024
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. Registers Removed During Synthesis
+ 10. Removed Registers Triggering Further Register Optimizations
+ 11. General Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Parameter Settings for User Entity Instance: IIR_bass:bass_dut
+ 14. Parameter Settings for User Entity Instance: mul_gain:gain_bass
+ 15. Parameter Settings for User Entity Instance: FIR_mid:mid_dut
+ 16. Parameter Settings for User Entity Instance: FIR_mid:mid_dut|delay:dl
+ 17. Parameter Settings for User Entity Instance: FIR_mid:mid_dut|delay:dl|DFlop:dff_first
+ 18. Parameter Settings for User Entity Instance: mul_gain:gain_mid
+ 19. Parameter Settings for User Entity Instance: filter_treble:treble_dut
+ 20. Parameter Settings for User Entity Instance: filter_treble:treble_dut|delay:dl
+ 21. Parameter Settings for User Entity Instance: filter_treble:treble_dut|delay:dl|DFlop:dff_first
+ 22. Parameter Settings for User Entity Instance: mul_gain:gain_treble
+ 23. Post-Synthesis Netlist Statistics for Top Partition
+ 24. Elapsed Time Per Partition
+ 25. Analysis & Synthesis Messages
+ 26. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++---------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Sat Dec 07 15:50:54 2024       ;
+; Quartus Prime Version           ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                   ; wrapper                                     ;
+; Top-level Entity Name           ; filter                                      ;
+; Family                          ; Cyclone V                                   ;
+; Logic utilization (in ALMs)     ; N/A                                         ;
+; Total registers                 ; 2404                                        ;
+; Total pins                      ; 200                                         ;
+; Total virtual pins              ; 0                                           ;
+; Total block memory bits         ; 0                                           ;
+; Total DSP Blocks                ; 61                                          ;
+; Total HSSI RX PCSs              ; 0                                           ;
+; Total HSSI PMA RX Deserializers ; 0                                           ;
+; Total HSSI TX PCSs              ; 0                                           ;
+; Total HSSI PMA TX Serializers   ; 0                                           ;
+; Total PLLs                      ; 0                                           ;
+; Total DLLs                      ; 0                                           ;
++---------------------------------+---------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSXFC6D6F31C6     ;                    ;
+; Top-level entity name                                                           ; filter             ; wrapper            ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processors 7-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                            ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                        ; Library ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------+---------+
+; 00_src/filter_treble.sv          ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv ;         ;
+; 00_src/DFlop.sv                  ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/DFlop.sv         ;         ;
+; 00_src/delay.sv                  ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv         ;         ;
+; 00_src/FIR_mid.sv                ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv       ;         ;
+; 00_src/IIR_bass.sv               ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv      ;         ;
+; 00_src/filter.sv                 ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv        ;         ;
+; 00_src/mul_gain.sv               ; yes             ; User SystemVerilog HDL File  ; C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv      ;         ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 1341      ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 2615      ;
+;     -- 7 input functions                    ; 0         ;
+;     -- 6 input functions                    ; 0         ;
+;     -- 5 input functions                    ; 68        ;
+;     -- 4 input functions                    ; 4         ;
+;     -- <=3 input functions                  ; 2543      ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 2404      ;
+;                                             ;           ;
+; I/O pins                                    ; 200       ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 61        ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 2404      ;
+; Total fan-out                               ; 16798     ;
+; Average fan-out                             ; 3.07      ;
++---------------------------------------------+-----------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                      ;
++-------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------+---------------+--------------+
+; Compilation Hierarchy Node    ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                              ; Entity Name   ; Library Name ;
++-------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------+---------------+--------------+
+; |filter                       ; 2615 (24)           ; 2404 (0)                  ; 0                 ; 61         ; 200  ; 0            ; |filter                                          ; filter        ; work         ;
+;    |FIR_mid:mid_dut|          ; 1176 (1176)         ; 1248 (1224)               ; 0                 ; 25         ; 0    ; 0            ; |filter|FIR_mid:mid_dut                          ; FIR_mid       ; work         ;
+;       |delay:dl|              ; 0 (0)               ; 24 (0)                    ; 0                 ; 0          ; 0    ; 0            ; |filter|FIR_mid:mid_dut|delay:dl                 ; delay         ; work         ;
+;          |DFlop:dff_first|    ; 0 (0)               ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |filter|FIR_mid:mid_dut|delay:dl|DFlop:dff_first ; DFlop         ; work         ;
+;    |IIR_bass:bass_dut|        ; 576 (576)           ; 412 (412)                 ; 0                 ; 21         ; 0    ; 0            ; |filter|IIR_bass:bass_dut                        ; IIR_bass      ; work         ;
+;    |filter_treble:treble_dut| ; 696 (696)           ; 744 (744)                 ; 0                 ; 15         ; 0    ; 0            ; |filter|filter_treble:treble_dut                 ; filter_treble ; work         ;
+;    |mul_gain:gain_bass|       ; 48 (48)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |filter|mul_gain:gain_bass                       ; mul_gain      ; work         ;
+;    |mul_gain:gain_mid|        ; 48 (48)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |filter|mul_gain:gain_mid                        ; mul_gain      ; work         ;
+;    |mul_gain:gain_treble|     ; 47 (47)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |filter|mul_gain:gain_treble                     ; mul_gain      ; work         ;
++-------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+--------------------------------------------------+---------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary    ;
++-----------------------------------+-------------+
+; Statistic                         ; Number Used ;
++-----------------------------------+-------------+
+; Two Independent 18x18             ; 14          ;
+; Sum of two 18x18                  ; 7           ;
+; Independent 27x27                 ; 40          ;
+; Total number of DSP blocks        ; 61          ;
+;                                   ;             ;
+; Fixed Point Signed Multiplier     ; 25          ;
+; Fixed Point Unsigned Multiplier   ; 12          ;
+; Fixed Point Mixed Sign Multiplier ; 31          ;
++-----------------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                       ;
++-----------------------------------------------------------+--------------------------------------------------------------+
+; Register name                                             ; Reason for Removal                                           ;
++-----------------------------------------------------------+--------------------------------------------------------------+
+; filter_treble:treble_dut|acc[30][23]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][22]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][21]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][20]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][19]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][18]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][17]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][16]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][15]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][14]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][13]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][12]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][11]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][10]                      ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][9]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][8]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][7]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][6]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][5]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][4]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][3]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][2]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][1]                       ; Stuck at GND due to stuck port data_in                       ;
+; filter_treble:treble_dut|acc[30][0]                       ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][23]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][22]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][21]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][20]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][19]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][18]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][17]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][16]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][15]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][14]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][13]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][12]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][11]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][10]                               ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][9]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][8]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][7]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][6]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][5]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][4]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][3]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][2]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][1]                                ; Stuck at GND due to stuck port data_in                       ;
+; FIR_mid:mid_dut|acc[50][0]                                ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][56]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][55]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][54]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][53]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][52]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][51]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][50]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][49]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][48]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][47]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][46]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][45]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][44]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][43]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][42]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][41]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][40]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][39]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][38]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][37]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][36]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][35]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][34]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][33]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][32]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][31]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][30]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][29]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][28]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][27]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][26]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][25]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][24]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][23]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][22]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][21]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][20]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][19]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][18]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][17]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][16]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][15]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][14]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][13]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][12]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][11]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][10]                              ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][9]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][8]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][7]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][6]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][5]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][4]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][3]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][2]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][1]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|acc[4][0]                               ; Stuck at GND due to stuck port data_in                       ;
+; IIR_bass:bass_dut|mul_b[0][55]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[0][54]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[0][53]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[0][52]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[0][56]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[0][55]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[0][54]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[0][53]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[0][52]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[1][55]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[1][54]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[1][53]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[1][52]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[1][56]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[1][55]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[1][54]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[1][53]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[1][52]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[2][55]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[2][54]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[2][53]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[2][52]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[2][56]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[2][55]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[2][54]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[2][53]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[2][52]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[3][55]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[3][54]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[3][53]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[3][52]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[3][56]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[3][55]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[3][54]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[3][53]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|acc[3][52]                              ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[4][55]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[4][54]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[4][53]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[4][52]                            ; Lost fanout                                                  ;
+; IIR_bass:bass_dut|mul_b[0][51]                            ; Merged with IIR_bass:bass_dut|mul_b[4][51]                   ;
+; IIR_bass:bass_dut|mul_b[0][50]                            ; Merged with IIR_bass:bass_dut|mul_b[4][50]                   ;
+; IIR_bass:bass_dut|mul_b[0][49]                            ; Merged with IIR_bass:bass_dut|mul_b[4][49]                   ;
+; IIR_bass:bass_dut|mul_b[0][48]                            ; Merged with IIR_bass:bass_dut|mul_b[4][48]                   ;
+; IIR_bass:bass_dut|mul_b[0][47]                            ; Merged with IIR_bass:bass_dut|mul_b[4][47]                   ;
+; IIR_bass:bass_dut|mul_b[0][46]                            ; Merged with IIR_bass:bass_dut|mul_b[4][46]                   ;
+; IIR_bass:bass_dut|mul_b[0][45]                            ; Merged with IIR_bass:bass_dut|mul_b[4][45]                   ;
+; IIR_bass:bass_dut|mul_b[0][44]                            ; Merged with IIR_bass:bass_dut|mul_b[4][44]                   ;
+; IIR_bass:bass_dut|mul_b[0][43]                            ; Merged with IIR_bass:bass_dut|mul_b[4][43]                   ;
+; IIR_bass:bass_dut|mul_b[0][42]                            ; Merged with IIR_bass:bass_dut|mul_b[4][42]                   ;
+; IIR_bass:bass_dut|mul_b[0][41]                            ; Merged with IIR_bass:bass_dut|mul_b[4][41]                   ;
+; IIR_bass:bass_dut|mul_b[0][40]                            ; Merged with IIR_bass:bass_dut|mul_b[4][40]                   ;
+; IIR_bass:bass_dut|mul_b[0][39]                            ; Merged with IIR_bass:bass_dut|mul_b[4][39]                   ;
+; IIR_bass:bass_dut|mul_b[0][38]                            ; Merged with IIR_bass:bass_dut|mul_b[4][38]                   ;
+; IIR_bass:bass_dut|mul_b[0][37]                            ; Merged with IIR_bass:bass_dut|mul_b[4][37]                   ;
+; IIR_bass:bass_dut|mul_b[0][36]                            ; Merged with IIR_bass:bass_dut|mul_b[4][36]                   ;
+; IIR_bass:bass_dut|mul_b[0][35]                            ; Merged with IIR_bass:bass_dut|mul_b[4][35]                   ;
+; IIR_bass:bass_dut|mul_b[0][34]                            ; Merged with IIR_bass:bass_dut|mul_b[4][34]                   ;
+; IIR_bass:bass_dut|mul_b[0][33]                            ; Merged with IIR_bass:bass_dut|mul_b[4][33]                   ;
+; IIR_bass:bass_dut|mul_b[0][32]                            ; Merged with IIR_bass:bass_dut|mul_b[4][32]                   ;
+; IIR_bass:bass_dut|mul_b[0][31]                            ; Merged with IIR_bass:bass_dut|mul_b[4][31]                   ;
+; IIR_bass:bass_dut|mul_b[0][30]                            ; Merged with IIR_bass:bass_dut|mul_b[4][30]                   ;
+; IIR_bass:bass_dut|mul_b[0][29]                            ; Merged with IIR_bass:bass_dut|mul_b[4][29]                   ;
+; IIR_bass:bass_dut|mul_b[0][28]                            ; Merged with IIR_bass:bass_dut|mul_b[4][28]                   ;
+; IIR_bass:bass_dut|mul_b[0][27]                            ; Merged with IIR_bass:bass_dut|mul_b[4][27]                   ;
+; IIR_bass:bass_dut|mul_b[0][26]                            ; Merged with IIR_bass:bass_dut|mul_b[4][26]                   ;
+; IIR_bass:bass_dut|mul_b[0][25]                            ; Merged with IIR_bass:bass_dut|mul_b[4][25]                   ;
+; IIR_bass:bass_dut|mul_b[0][24]                            ; Merged with IIR_bass:bass_dut|mul_b[4][24]                   ;
+; IIR_bass:bass_dut|mul_b[0][23]                            ; Merged with IIR_bass:bass_dut|mul_b[4][23]                   ;
+; IIR_bass:bass_dut|mul_b[0][22]                            ; Merged with IIR_bass:bass_dut|mul_b[4][22]                   ;
+; IIR_bass:bass_dut|mul_b[0][21]                            ; Merged with IIR_bass:bass_dut|mul_b[4][21]                   ;
+; IIR_bass:bass_dut|mul_b[0][20]                            ; Merged with IIR_bass:bass_dut|mul_b[4][20]                   ;
+; IIR_bass:bass_dut|mul_b[0][19]                            ; Merged with IIR_bass:bass_dut|mul_b[4][19]                   ;
+; IIR_bass:bass_dut|mul_b[0][18]                            ; Merged with IIR_bass:bass_dut|mul_b[4][18]                   ;
+; IIR_bass:bass_dut|mul_b[0][17]                            ; Merged with IIR_bass:bass_dut|mul_b[4][17]                   ;
+; IIR_bass:bass_dut|mul_b[0][16]                            ; Merged with IIR_bass:bass_dut|mul_b[4][16]                   ;
+; IIR_bass:bass_dut|mul_b[0][15]                            ; Merged with IIR_bass:bass_dut|mul_b[4][15]                   ;
+; IIR_bass:bass_dut|mul_b[0][14]                            ; Merged with IIR_bass:bass_dut|mul_b[4][14]                   ;
+; IIR_bass:bass_dut|mul_b[0][13]                            ; Merged with IIR_bass:bass_dut|mul_b[4][13]                   ;
+; IIR_bass:bass_dut|mul_b[0][12]                            ; Merged with IIR_bass:bass_dut|mul_b[4][12]                   ;
+; IIR_bass:bass_dut|mul_b[0][11]                            ; Merged with IIR_bass:bass_dut|mul_b[4][11]                   ;
+; IIR_bass:bass_dut|mul_b[0][10]                            ; Merged with IIR_bass:bass_dut|mul_b[4][10]                   ;
+; IIR_bass:bass_dut|mul_b[0][9]                             ; Merged with IIR_bass:bass_dut|mul_b[4][9]                    ;
+; IIR_bass:bass_dut|mul_b[0][8]                             ; Merged with IIR_bass:bass_dut|mul_b[4][8]                    ;
+; IIR_bass:bass_dut|mul_b[0][7]                             ; Merged with IIR_bass:bass_dut|mul_b[4][7]                    ;
+; IIR_bass:bass_dut|mul_b[0][6]                             ; Merged with IIR_bass:bass_dut|mul_b[4][6]                    ;
+; IIR_bass:bass_dut|mul_b[0][5]                             ; Merged with IIR_bass:bass_dut|mul_b[4][5]                    ;
+; IIR_bass:bass_dut|mul_b[0][4]                             ; Merged with IIR_bass:bass_dut|mul_b[4][4]                    ;
+; IIR_bass:bass_dut|mul_b[0][3]                             ; Merged with IIR_bass:bass_dut|mul_b[4][3]                    ;
+; IIR_bass:bass_dut|mul_b[0][2]                             ; Merged with IIR_bass:bass_dut|mul_b[4][2]                    ;
+; IIR_bass:bass_dut|mul_b[0][1]                             ; Merged with IIR_bass:bass_dut|mul_b[4][1]                    ;
+; IIR_bass:bass_dut|mul_b[0][0]                             ; Merged with IIR_bass:bass_dut|mul_b[4][0]                    ;
+; IIR_bass:bass_dut|mul_b[1][51]                            ; Merged with IIR_bass:bass_dut|mul_b[3][51]                   ;
+; IIR_bass:bass_dut|mul_b[1][50]                            ; Merged with IIR_bass:bass_dut|mul_b[3][50]                   ;
+; IIR_bass:bass_dut|mul_b[1][49]                            ; Merged with IIR_bass:bass_dut|mul_b[3][49]                   ;
+; IIR_bass:bass_dut|mul_b[1][48]                            ; Merged with IIR_bass:bass_dut|mul_b[3][48]                   ;
+; IIR_bass:bass_dut|mul_b[1][47]                            ; Merged with IIR_bass:bass_dut|mul_b[3][47]                   ;
+; IIR_bass:bass_dut|mul_b[1][46]                            ; Merged with IIR_bass:bass_dut|mul_b[3][46]                   ;
+; IIR_bass:bass_dut|mul_b[1][45]                            ; Merged with IIR_bass:bass_dut|mul_b[3][45]                   ;
+; IIR_bass:bass_dut|mul_b[1][44]                            ; Merged with IIR_bass:bass_dut|mul_b[3][44]                   ;
+; IIR_bass:bass_dut|mul_b[1][43]                            ; Merged with IIR_bass:bass_dut|mul_b[3][43]                   ;
+; IIR_bass:bass_dut|mul_b[1][42]                            ; Merged with IIR_bass:bass_dut|mul_b[3][42]                   ;
+; IIR_bass:bass_dut|mul_b[1][41]                            ; Merged with IIR_bass:bass_dut|mul_b[3][41]                   ;
+; IIR_bass:bass_dut|mul_b[1][40]                            ; Merged with IIR_bass:bass_dut|mul_b[3][40]                   ;
+; IIR_bass:bass_dut|mul_b[1][39]                            ; Merged with IIR_bass:bass_dut|mul_b[3][39]                   ;
+; IIR_bass:bass_dut|mul_b[1][38]                            ; Merged with IIR_bass:bass_dut|mul_b[3][38]                   ;
+; IIR_bass:bass_dut|mul_b[1][37]                            ; Merged with IIR_bass:bass_dut|mul_b[3][37]                   ;
+; IIR_bass:bass_dut|mul_b[1][36]                            ; Merged with IIR_bass:bass_dut|mul_b[3][36]                   ;
+; IIR_bass:bass_dut|mul_b[1][35]                            ; Merged with IIR_bass:bass_dut|mul_b[3][35]                   ;
+; IIR_bass:bass_dut|mul_b[1][34]                            ; Merged with IIR_bass:bass_dut|mul_b[3][34]                   ;
+; IIR_bass:bass_dut|mul_b[1][33]                            ; Merged with IIR_bass:bass_dut|mul_b[3][33]                   ;
+; IIR_bass:bass_dut|mul_b[1][32]                            ; Merged with IIR_bass:bass_dut|mul_b[3][32]                   ;
+; IIR_bass:bass_dut|mul_b[1][31]                            ; Merged with IIR_bass:bass_dut|mul_b[3][31]                   ;
+; IIR_bass:bass_dut|mul_b[1][30]                            ; Merged with IIR_bass:bass_dut|mul_b[3][30]                   ;
+; IIR_bass:bass_dut|mul_b[1][29]                            ; Merged with IIR_bass:bass_dut|mul_b[3][29]                   ;
+; IIR_bass:bass_dut|mul_b[1][28]                            ; Merged with IIR_bass:bass_dut|mul_b[3][28]                   ;
+; IIR_bass:bass_dut|mul_b[1][27]                            ; Merged with IIR_bass:bass_dut|mul_b[3][27]                   ;
+; IIR_bass:bass_dut|mul_b[1][26]                            ; Merged with IIR_bass:bass_dut|mul_b[3][26]                   ;
+; IIR_bass:bass_dut|mul_b[1][25]                            ; Merged with IIR_bass:bass_dut|mul_b[3][25]                   ;
+; IIR_bass:bass_dut|mul_b[1][24]                            ; Merged with IIR_bass:bass_dut|mul_b[3][24]                   ;
+; IIR_bass:bass_dut|mul_b[1][23]                            ; Merged with IIR_bass:bass_dut|mul_b[3][23]                   ;
+; IIR_bass:bass_dut|mul_b[1][22]                            ; Merged with IIR_bass:bass_dut|mul_b[3][22]                   ;
+; IIR_bass:bass_dut|mul_b[1][21]                            ; Merged with IIR_bass:bass_dut|mul_b[3][21]                   ;
+; IIR_bass:bass_dut|mul_b[1][20]                            ; Merged with IIR_bass:bass_dut|mul_b[3][20]                   ;
+; IIR_bass:bass_dut|mul_b[1][19]                            ; Merged with IIR_bass:bass_dut|mul_b[3][19]                   ;
+; IIR_bass:bass_dut|mul_b[1][18]                            ; Merged with IIR_bass:bass_dut|mul_b[3][18]                   ;
+; IIR_bass:bass_dut|mul_b[1][17]                            ; Merged with IIR_bass:bass_dut|mul_b[3][17]                   ;
+; IIR_bass:bass_dut|mul_b[1][16]                            ; Merged with IIR_bass:bass_dut|mul_b[3][16]                   ;
+; IIR_bass:bass_dut|mul_b[1][15]                            ; Merged with IIR_bass:bass_dut|mul_b[3][15]                   ;
+; IIR_bass:bass_dut|mul_b[1][14]                            ; Merged with IIR_bass:bass_dut|mul_b[3][14]                   ;
+; IIR_bass:bass_dut|mul_b[1][13]                            ; Merged with IIR_bass:bass_dut|mul_b[3][13]                   ;
+; IIR_bass:bass_dut|mul_b[1][12]                            ; Merged with IIR_bass:bass_dut|mul_b[3][12]                   ;
+; IIR_bass:bass_dut|mul_b[1][11]                            ; Merged with IIR_bass:bass_dut|mul_b[3][11]                   ;
+; IIR_bass:bass_dut|mul_b[1][10]                            ; Merged with IIR_bass:bass_dut|mul_b[3][10]                   ;
+; IIR_bass:bass_dut|mul_b[1][9]                             ; Merged with IIR_bass:bass_dut|mul_b[3][9]                    ;
+; IIR_bass:bass_dut|mul_b[1][8]                             ; Merged with IIR_bass:bass_dut|mul_b[3][8]                    ;
+; IIR_bass:bass_dut|mul_b[1][7]                             ; Merged with IIR_bass:bass_dut|mul_b[3][7]                    ;
+; IIR_bass:bass_dut|mul_b[1][6]                             ; Merged with IIR_bass:bass_dut|mul_b[3][6]                    ;
+; IIR_bass:bass_dut|mul_b[1][5]                             ; Merged with IIR_bass:bass_dut|mul_b[3][5]                    ;
+; IIR_bass:bass_dut|mul_b[1][4]                             ; Merged with IIR_bass:bass_dut|mul_b[3][4]                    ;
+; IIR_bass:bass_dut|mul_b[1][3]                             ; Merged with IIR_bass:bass_dut|mul_b[3][3]                    ;
+; IIR_bass:bass_dut|mul_b[1][2]                             ; Merged with IIR_bass:bass_dut|mul_b[3][2]                    ;
+; IIR_bass:bass_dut|mul_b[1][1]                             ; Merged with IIR_bass:bass_dut|mul_b[3][1]                    ;
+; IIR_bass:bass_dut|mul_b[1][0]                             ; Merged with IIR_bass:bass_dut|mul_b[3][0]                    ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[0]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[0]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[1]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[1]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[2]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[2]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[3]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[3]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[4]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[4]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[5]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[5]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[6]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[6]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[7]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[7]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[8]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[8]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[9]  ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[9]  ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[10] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[10] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[11] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[11] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[12] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[12] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[13] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[13] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[14] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[14] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[15] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[15] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[16] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[16] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[17] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[17] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[18] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[18] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[19] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[19] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[20] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[20] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[21] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[21] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[22] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[22] ;
+; filter_treble:treble_dut|delay:dl|DFlop:dff_first|q_o[23] ; Merged with FIR_mid:mid_dut|delay:dl|DFlop:dff_first|q_o[23] ;
+; Total Number of Removed Registers = 273                   ;                                                              ;
++-----------------------------------------------------------+--------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                ;
++------------------------------+---------------------------+-----------------------------------------------------------------+
+; Register name                ; Reason for Removal        ; Registers Removed due to This Register                          ;
++------------------------------+---------------------------+-----------------------------------------------------------------+
+; IIR_bass:bass_dut|acc[4][56] ; Stuck at GND              ; IIR_bass:bass_dut|mul_b[4][55], IIR_bass:bass_dut|mul_b[4][54], ;
+;                              ; due to stuck port data_in ; IIR_bass:bass_dut|mul_b[4][53], IIR_bass:bass_dut|mul_b[4][52]  ;
++------------------------------+---------------------------+-----------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2404  ;
+; Number of registers using Synchronous Clear  ; 24    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 508   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1872  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------+
+; 4:1                ; 23 bits   ; 46 LEs        ; 46 LEs               ; 0 LEs                  ; No         ; |filter|mul_gain:gain_bass|Mux22   ;
+; 4:1                ; 23 bits   ; 46 LEs        ; 46 LEs               ; 0 LEs                  ; No         ; |filter|mul_gain:gain_mid|Mux0     ;
+; 4:1                ; 22 bits   ; 44 LEs        ; 44 LEs               ; 0 LEs                  ; No         ; |filter|mul_gain:gain_treble|Mux22 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------+
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: IIR_bass:bass_dut ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; WD_IN          ; 24    ; Signed Integer                        ;
+; WD_OUT         ; 24    ; Signed Integer                        ;
+; WD_CO          ; 32    ; Signed Integer                        ;
+; N              ; 5     ; Signed Integer                        ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mul_gain:gain_bass ;
++----------------+-------+----------------------------------------+
+; Parameter Name ; Value ; Type                                   ;
++----------------+-------+----------------------------------------+
+; WD_IN          ; 24    ; Signed Integer                         ;
+; WD_OUT         ; 24    ; Signed Integer                         ;
++----------------+-------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: FIR_mid:mid_dut ;
++----------------+-------+-------------------------------------+
+; Parameter Name ; Value ; Type                                ;
++----------------+-------+-------------------------------------+
+; WD_IN          ; 24    ; Signed Integer                      ;
+; WD_OUT         ; 24    ; Signed Integer                      ;
+; CO_WD          ; 24    ; Signed Integer                      ;
+; CO_OR          ; 50    ; Signed Integer                      ;
++----------------+-------+-------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: FIR_mid:mid_dut|delay:dl ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; DATA_WIDTH     ; 24    ; Signed Integer                               ;
+; N_cycles       ; 1     ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: FIR_mid:mid_dut|delay:dl|DFlop:dff_first ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; DATA_WIDTH     ; 24    ; Signed Integer                                               ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mul_gain:gain_mid ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; WD_IN          ; 24    ; Signed Integer                        ;
+; WD_OUT         ; 24    ; Signed Integer                        ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: filter_treble:treble_dut ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; WD_IN          ; 24    ; Signed Integer                               ;
+; WD_OUT         ; 24    ; Signed Integer                               ;
+; CO_WD          ; 24    ; Signed Integer                               ;
+; CO_OR          ; 30    ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: filter_treble:treble_dut|delay:dl ;
++----------------+-------+-------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                  ;
++----------------+-------+-------------------------------------------------------+
+; DATA_WIDTH     ; 24    ; Signed Integer                                        ;
+; N_cycles       ; 1     ; Signed Integer                                        ;
++----------------+-------+-------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: filter_treble:treble_dut|delay:dl|DFlop:dff_first ;
++----------------+-------+-----------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                                  ;
++----------------+-------+-----------------------------------------------------------------------+
+; DATA_WIDTH     ; 24    ; Signed Integer                                                        ;
++----------------+-------+-----------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mul_gain:gain_treble ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; WD_IN          ; 24    ; Signed Integer                           ;
+; WD_OUT         ; 24    ; Signed Integer                           ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 2404                        ;
+;     CLR               ; 508                         ;
+;     ENA               ; 1872                        ;
+;     SCLR              ; 24                          ;
+; arriav_lcell_comb     ; 2615                        ;
+;     arith             ; 2149                        ;
+;         1 data inputs ; 68                          ;
+;         2 data inputs ; 2081                        ;
+;     normal            ; 72                          ;
+;         4 data inputs ; 4                           ;
+;         5 data inputs ; 68                          ;
+;     shared            ; 394                         ;
+;         0 data inputs ; 3                           ;
+;         1 data inputs ; 21                          ;
+;         2 data inputs ; 244                         ;
+;         3 data inputs ; 126                         ;
+; arriav_mac            ; 61                          ;
+; boundary_port         ; 200                         ;
+;                       ;                             ;
+; Max LUT depth         ; 7.10                        ;
+; Average LUT depth     ; 3.16                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:05     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+    Info: Processing started: Sat Dec 07 15:50:33 2024
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off wrapper -c wrapper
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/filter_treble.sv
+    Info (12023): Found entity 1: filter_treble File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter_treble.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/dflop.sv
+    Info (12023): Found entity 1: DFlop File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/DFlop.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/delay.sv
+    Info (12023): Found entity 1: delay File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/fir_mid.sv
+    Info (12023): Found entity 1: FIR_mid File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/iir_bass.sv
+    Info (12023): Found entity 1: IIR_bass File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file 01_tb/filter_tb.sv
+    Info (12023): Found entity 1: filter_tb File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/01_tb/filter_tb.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/filter.sv
+    Info (12023): Found entity 1: filter File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file 00_src/mul_gain.sv
+    Info (12023): Found entity 1: mul_gain File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv Line: 1
+Info (12127): Elaborating entity "filter" for the top level hierarchy
+Info (12128): Elaborating entity "IIR_bass" for hierarchy "IIR_bass:bass_dut" File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv Line: 30
+Warning (10230): Verilog HDL assignment warning at IIR_bass.sv(54): truncated value with size 57 to match size of target (24) File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/IIR_bass.sv Line: 54
+Info (12128): Elaborating entity "mul_gain" for hierarchy "mul_gain:gain_bass" File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv Line: 36
+Warning (10230): Verilog HDL assignment warning at mul_gain.sv(32): truncated value with size 32 to match size of target (24) File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/mul_gain.sv Line: 32
+Info (12128): Elaborating entity "FIR_mid" for hierarchy "FIR_mid:mid_dut" File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv Line: 44
+Info (12128): Elaborating entity "delay" for hierarchy "FIR_mid:mid_dut|delay:dl" File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/FIR_mid.sv Line: 90
+Info (12128): Elaborating entity "DFlop" for hierarchy "FIR_mid:mid_dut|delay:dl|DFlop:dff_first" File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/delay.sv Line: 33
+Info (12128): Elaborating entity "filter_treble" for hierarchy "filter_treble:treble_dut" File: C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/00_src/filter.sv Line: 58
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 40 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/output_files/wrapper.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 3098 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 32 input pins
+    Info (21059): Implemented 168 output pins
+    Info (21061): Implemented 2837 logic cells
+    Info (21062): Implemented 61 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 4962 megabytes
+    Info: Processing ended: Sat Dec 07 15:50:55 2024
+    Info: Elapsed time: 00:00:22
+    Info: Total CPU time (on all processors): 00:00:45
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/intelFPGA_lite/projects/dsp/lab3_aud_eql/output_files/wrapper.map.smsg.
+
+
